@@ -1,0 +1,36 @@
+﻿@model OtoGaleriCCC.Models.Cars
+
+@{
+    ViewBag.Title = "Delete Car";
+}
+
+<h2>Are you sure you want to delete this car?</h2>
+
+<div>
+    <h4>@Model.Brand @Model.Model</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Plaka</dt>
+        <dd>@Model.Plate</dd>
+        <dt>Yıl</dt>
+        <dd>@Model.Year</dd>
+        <dt>Motor Hacmi</dt>
+        <dd>@Model.EngineCapacity</dd>
+        <dt>Renk</dt>
+        <dd>@Model.Color</dd>
+        <dt>Fiyat</dt>
+        <dd>@Model.Price</dd>
+        <dt>Durum</dt>
+        <dd>@(Model.IsSold.HasValue ? (Model.IsSold.Value ? "Satıldı" : "Satılık") : "Durum Belirtilmemiş")</dd>
+    </dl>
+
+    @using (Html.BeginForm("DeleteCar", "Home", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
+            <input type="submit" value="Sil" class="btn btn-danger" />
+            @Html.ActionLink("İptal", "Cars", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

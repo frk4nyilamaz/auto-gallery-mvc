@@ -1,0 +1,56 @@
+﻿@model List<OtoGaleriCCC.Models.People>
+
+@{
+    ViewBag.Title = "Buyers";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alıcılar</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="container">
+        <h2>Alıcılar</h2>
+        <p>
+            <a href="@Url.Action("AddPeople", "Home")" class="btn btn-primary">Yeni Alıcı Ekle</a>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>İşlemler</th>
+                </tr>
+                <tr>
+                    <th>İsim</th>
+                    <th>Soyisim</th>
+                    <th>Tel No</th>
+                    <th>Cinsiyet</th>
+                    <th>Yaş</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var man in ViewBag.People)
+                {
+                    <tr>
+                        <td>@man.FirstName</td>
+                        <td>@man.LastName</td>
+                        <td>@man.Phone</td>
+                        <td>@man.Gender</td>
+                        <td>@man.Age</td>
+                        <td>
+                            @Html.ActionLink("Düzenle", "EditPerson", new { id = man.Id }, new { @class = "btn btn-warning btn-sm" })
+                            @Html.ActionLink("Sil", "DeletePerson", new { id = man.Id }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <script src="~/Scripts/jquery-3.5.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>

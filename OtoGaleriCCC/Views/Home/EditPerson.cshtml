@@ -1,0 +1,53 @@
+@model OtoGaleriCCC.Models.People
+
+@{
+    ViewBag.Title = "Kişi Düzenle";
+}
+
+<div class="container mt-4">
+    <h2>Kişi Bilgilerini Düzenle</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <div class="form-group">
+            <label>Ad:</label>
+            @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Soyad:</label>
+            @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Telefon:</label>
+            @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Cinsiyet:</label>
+            @Html.TextBoxFor(model => model.Gender, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Yaş:</label>
+            @Html.TextBoxFor(model => model.Age, new { @class = "form-control", type = "number" })
+        </div>
+
+        <div class="form-group">
+            <label>Tip:</label>
+            <select name="StateId" class="form-control">
+                <option value="1" @(Model.StateId == 1 ? "selected" : "")>Alıcı</option>
+                <option value="2" @(Model.StateId == 2 ? "selected" : "")>Satıcı</option>
+            </select>
+        </div>
+
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a href="@(Model.StateId == 1 ? Url.Action("Buyers") : Url.Action("Sellers"))" class="btn btn-secondary">İptal</a>
+        </div>
+    }
+</div> 

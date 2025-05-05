@@ -1,0 +1,27 @@
+﻿@model List<OtoGaleriCCC.Models.People>
+
+@{
+    ViewBag.Title = "Kullanicilar";
+}
+
+<h2>Kullanıcılar</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Kullanıcı Adı</th>
+            <!-- Diğer sütunlar eklenebilir -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kullanici in Model)
+        {
+            <tr>
+                <td>@kullanici.Id</td>
+                <td>@kullanici.FirstName</td>
+                <!-- Diğer sütunlar eklenebilir -->
+            </tr>
+        }
+    </tbody>
+</table>

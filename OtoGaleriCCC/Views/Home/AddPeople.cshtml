@@ -1,0 +1,134 @@
+﻿@model OtoGaleriCCC.Models.People
+
+@{
+    ViewBag.Title = "Yeni Alıcı Ekle";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Alıcı Ekle</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        .error-message {
+            color: red;
+            display: none;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            // FirstName validation
+            var firstName = document.getElementById("FirstName").value;
+            if (firstName.trim() === "") {
+                document.getElementById("firstNameError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("firstNameError").style.display = "none";
+            }
+
+            // LastName validation
+            var lastName = document.getElementById("LastName").value;
+            if (lastName.trim() === "") {
+                document.getElementById("lastNameError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("lastNameError").style.display = "none";
+            }
+
+            // Phone validation
+            var phone = document.getElementById("Phone").value;
+            if (phone.trim() === "") {
+                document.getElementById("phoneError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("phoneError").style.display = "none";
+            }
+
+            // Gender validation
+            var gender = document.getElementById("Gender").value;
+            if (gender.trim() === "") {
+                document.getElementById("genderError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("genderError").style.display = "none";
+            }
+
+            // Age validation
+            var age = document.getElementById("Age").value;
+            if (!Number.isInteger(Number(age)) || Number(age) <= 0) {
+                document.getElementById("ageError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("ageError").style.display = "none";
+            }
+
+            // StateID validation
+            var stateID = document.getElementById("StateID").value;
+            if (stateID.trim() === "") {
+                document.getElementById("stateIDError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("stateIDError").style.display = "none";
+            }
+
+            return isValid;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Yeni Alıcı Ekle</h2>
+        @using (Html.BeginForm("AddPeople", "Home", FormMethod.Post, new { onsubmit = "return validateForm();" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FirstName)
+                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "FirstName" })
+                <span id="firstNameError" class="error-message">Lütfen geçerli bir isim girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.LastName)
+                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "LastName" })
+                <span id="lastNameError" class="error-message">Lütfen geçerli bir soyisim girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Phone)
+                @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @id = "Phone" })
+                <span id="phoneError" class="error-message">Lütfen geçerli bir telefon numarası girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Gender)
+                @Html.TextBoxFor(model => model.Gender, new { @class = "form-control", @id = "Gender" })
+                <span id="genderError" class="error-message">Lütfen geçerli bir cinsiyet girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Age)
+                @Html.TextBoxFor(model => model.Age, new { @class = "form-control", type = "number", required = "required", min = "1", step = "1", @id = "Age" })
+                <span id="ageError" class="error-message">Lütfen geçerli bir yaş girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.StateId)
+                <h6 style="font-size:10px">(Alıcı Ekleniyorsa 1 , Satıcı Ekleniyorsa 2 yazılacak)</h6>
+                @Html.TextBoxFor(model => model.StateId, new { @class = "form-control", @id = "StateID" })
+                <span id="stateIDError" class="error-message">Lütfen geçerli bir eyalet kimliği girin.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Ekle</button>
+        }
+    </div>
+
+    <script src="~/Scripts/jquery-3.5.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

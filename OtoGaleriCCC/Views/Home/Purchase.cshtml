@@ -1,0 +1,29 @@
+﻿@model OtoGaleriCCC.Models.Cars
+
+@{
+    ViewBag.Title = "Purchase Car";
+}
+
+<h2>Purchase Car</h2>
+
+@using (Html.BeginForm("Purchase", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div>
+        <label>Buyer</label>
+        @Html.DropDownList("BuyerId", (SelectList)ViewBag.Buyers, "Select a buyer")
+    </div>
+
+    <div>
+        <label>CarID</label>
+        @Html.TextBox("Id" , (SelectList)ViewBag.Cars, "Select a car ID")
+    </div>
+
+    <div>
+        <label>Sale Price</label>
+        @Html.TextBoxFor(model => model.Price)
+    </div>
+
+    <button type="submit">Purchase</button>
+}

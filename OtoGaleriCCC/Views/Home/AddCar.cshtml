@@ -1,0 +1,170 @@
+﻿@model OtoGaleriCCC.Models.Cars
+
+@{
+    ViewBag.Title = "Yeni Araç Ekle";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Araç Ekle</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        .error-message {
+            color: red;
+            display: none;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            // Brand validation
+            var brand = document.getElementById("Brand").value;
+            if (brand.trim() === "") {
+                document.getElementById("brandError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("brandError").style.display = "none";
+            }
+
+            // Model validation
+            var model = document.getElementById("Model").value;
+            if (model.trim() === "") {
+                document.getElementById("modelError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("modelError").style.display = "none";
+            }
+
+            // Plate validation
+            var plate = document.getElementById("Plate").value;
+            if (plate.trim() === "") {
+                document.getElementById("plateError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("plateError").style.display = "none";
+            }
+
+            // Year validation
+            var year = document.getElementById("Year").value;
+            if (!Number.isInteger(Number(year)) || Number(year) <= 0) {
+                document.getElementById("yearError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("yearError").style.display = "none";
+            }
+
+            // EngineCapacity validation
+            var engineCapacity = document.getElementById("EngineCapacity").value;
+            if (engineCapacity !== "" && (!Number.isInteger(Number(engineCapacity)) || Number(engineCapacity) <= 0)) {
+                document.getElementById("engineCapacityError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("engineCapacityError").style.display = "none";
+            }
+
+            // Color validation
+            var color = document.getElementById("Color").value;
+            if (color.trim() === "") {
+                document.getElementById("colorError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("colorError").style.display = "none";
+            }
+
+            // Price validation
+            var price = document.getElementById("Price").value;
+            if (isNaN(price) || Number(price) <= 0) {
+                document.getElementById("priceError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("priceError").style.display = "none";
+            }
+
+            return isValid;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Yeni Araç Ekle</h2>
+        <h4>Alıcı Galeri ise ID yi 1 olarak girin Satıcı Galeri ise ID yi 2 olarak girin</h4>
+
+        @using (Html.BeginForm("AddCar", "Home", FormMethod.Post, new { onsubmit = "return validateForm();" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Brand)
+                @Html.TextBoxFor(model => model.Brand, new { @class = "form-control", @id = "Brand" })
+                <span id="brandError" class="error-message">Lütfen geçerli bir marka girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Model)
+                @Html.TextBoxFor(model => model.Model, new { @class = "form-control", @id = "Model" })
+                <span id="modelError" class="error-message">Lütfen geçerli bir model girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Plate)
+                @Html.TextBoxFor(model => model.Plate, new { @class = "form-control", @id = "Plate" })
+                <span id="plateError" class="error-message">Lütfen geçerli bir plaka girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Year)
+                @Html.TextBoxFor(model => model.Year, new { @class = "form-control", type = "number", required = "required", min = "1", step = "1", @id = "Year" })
+                <span id="yearError" class="error-message">Lütfen geçerli bir yıl girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EngineCapacity)
+                @Html.TextBoxFor(model => model.EngineCapacity, new { @class = "form-control", type = "number", min = "1", step = "1", @id = "EngineCapacity" })
+                <span id="engineCapacityError" class="error-message">Lütfen geçerli bir motor hacmi girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Color)
+                @Html.TextBoxFor(model => model.Color, new { @class = "form-control", @id = "Color" })
+                <span id="colorError" class="error-message">Lütfen geçerli bir renk girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Price)
+                @Html.TextBoxFor(model => model.Price, new { @class = "form-control", type = "number", step = "0.01", required = "required", @id = "Price" })
+                <span id="priceError" class="error-message">Lütfen geçerli birfiyat girin.</span>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IsSold)
+                @Html.DropDownListFor(model => model.IsSold, new SelectList(new[] { new { Text = "Evet", Value = true }, new { Text = "Hayır", Value = false } }, "Value", "Text"), new { @class = "form-control" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IsBrandNew)
+                @Html.DropDownListFor(model => model.IsBrandNew, new SelectList(new[] { new { Text = "Evet", Value = true }, new { Text = "Hayır", Value = false } }, "Value", "Text"), new { @class = "form-control" })
+            </div>
+            <div>
+                <h1>Alıcı İşlemleri</h1>
+                @Html.LabelFor(model => model.BuyerId)
+                @Html.TextBoxFor(model => model.BuyerId, new { @class = "form-control", type = "number", step = "0.01", @id = "BuyerId"})
+
+            </div>
+                <h1>Satıcı İşlemleri</h1>
+            <div>
+                @Html.LabelFor(model => model.SellerId)
+                @Html.TextBoxFor(model => model.SellerId, new { @class = "form-control", type = "number", step = "0.01", @id = "SellerId" })
+            </div>
+            <button type="submit" class="btn btn-primary">Ekle</button>
+        }
+    </div>
+    
+    <script src="~/Scripts/jquery-3.5.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

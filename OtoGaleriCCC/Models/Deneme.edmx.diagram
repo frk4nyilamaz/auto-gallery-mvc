@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d896452340714a7d92ad5d485bf6c5d6" Name="Diagram1">
+        <EntityTypeShape EntityType="AutoGalleryModel.Cars" Width="1.5" PointX="5.25" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoGalleryModel.People" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoGalleryModel.Sales" Width="1.5" PointX="7.5" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoGalleryModel.State" Width="1.5" PointX="0.75" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoGalleryModel.Transactions" Width="1.5" PointX="10.5" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AutoGalleryModel.Users" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Sales__CarId__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Transacti__CarId__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK_Cars_BuyerId" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK_Cars_SellerId" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Sales__BuyerId__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Sales__SellerId__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Transacti__Buyer__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK__Transacti__Selle__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="AutoGalleryModel.FK_People_State" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
