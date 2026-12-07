@@ -1,0 +1,52 @@
+# Visual Studio and .NET Framework .gitignore
+
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+## Visual Studio cache / IDE files
+.vs/
+*.vsidx
+*.dtbcache.json
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## NuGet packages
+packages/
+*.nupkg
+*.snupkg
+
+## Temporary and backup files
+*.bak
+*.cache
+*.tmp
+*.temp
+*.log
+*.pdb
+*.ilk
+*.obj
+*.tlog
+
+## OS-generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
