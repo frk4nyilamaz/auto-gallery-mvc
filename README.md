@@ -1,3 +1,5 @@
+![CarGallery project cover](assets/project-cover.svg)
+
 # CarGallery (`OtoGaleriCCC`)
 
 ## Project Overview
